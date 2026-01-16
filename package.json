@@ -1,0 +1,27 @@
+{
+  "name": "kywoo",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Local-first personal context OS & proactive insight feed for AI-native builders",
+  "license": "MIT",
+  "scripts": {
+    "dev": "pnpm --parallel --filter @kywoo/server --filter @kywoo/web run dev",
+    "dev:desktop": "pnpm --parallel --filter @kywoo/server --filter @kywoo/web --filter @kywoo/desktop run dev",
+    "build": "pnpm --filter @kywoo/shared build && pnpm --filter @kywoo/server build && pnpm --filter @kywoo/cli build && pnpm --filter @kywoo/web build",
+    "build:bundle": "pnpm --filter @kywoo/shared build && pnpm --filter @kywoo/server build:bundle",
+    "typecheck": "pnpm --filter @kywoo/shared exec tsc --noEmit && pnpm --filter @kywoo/server exec tsc --noEmit && pnpm --filter @kywoo/cli exec tsc --noEmit && pnpm --filter @kywoo/web exec tsc --noEmit && pnpm --filter @kywoo/desktop exec tsc --noEmit",
+    "test": "pnpm --filter @kywoo/shared build && pnpm --filter @kywoo/server build && pnpm --filter @kywoo/server test",
+    "lint": "pnpm -r run lint",
+    "smoke": "node ./scripts/smoke-test.mjs",
+    "build:desktop": "pnpm --filter @kywoo/shared build && pnpm --filter @kywoo/server build:bundle && pnpm --filter @kywoo/web build && pnpm --filter @kywoo/desktop build:context && pnpm --filter @kywoo/desktop build",
+    "dist:mac": "pnpm run build:desktop && pnpm --filter @kywoo/desktop exec electron-rebuild --only better-sqlite3 && pnpm --filter @kywoo/desktop dist:mac"
+  },
+  "devDependencies": {
+    "esbuild": "^0.27.4",
+    "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  }
+}
