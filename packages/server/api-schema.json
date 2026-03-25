@@ -1,0 +1,124 @@
+{
+  "$description": "Semantic descriptions of Kywoo API endpoints. Used by Feed Pipeline Stage 2 to help LLM understand what each API trace means.",
+  "endpoints": {
+    "POST /api/chat": {
+      "category": "interaction",
+      "description": "User asks a follow-up question on a document via the editor",
+      "context_fields": ["messages", "sessionId"]
+    },
+    "POST /api/files": {
+      "category": "creation",
+      "description": "User creates a new document or note",
+      "context_fields": ["title", "sourceType", "markdown"]
+    },
+    "GET /api/files/:filename": {
+      "category": "access",
+      "description": "User opens or reads a specific document",
+      "context_fields": ["filename"]
+    },
+    "PUT /api/files/:filename": {
+      "category": "modification",
+      "description": "User edits an existing document",
+      "context_fields": ["title", "markdown"]
+    },
+    "DELETE /api/files/:filename": {
+      "category": "deletion",
+      "description": "User deletes a document",
+      "context_fields": ["filename"]
+    },
+    "POST /api/files/:filename/move": {
+      "category": "organization",
+      "description": "User moves a document to a different space",
+      "context_fields": ["filename", "targetSpaceId"]
+    },
+    "POST /api/ingest/context": {
+      "category": "context_capture",
+      "description": "Screen context captured by Auto-Context daemon — records what app/window the user is looking at and key content from the screen.",
+      "context_fields": ["appName", "windowTitle", "contentLength"]
+    },
+    "POST /api/ingest/sync": {
+      "category": "sync",
+      "description": "Claude Code session data is synced into Kywoo. Indicates active coding agent usage.",
+      "context_fields": ["sessionId", "newTurns", "turnsSynced"]
+    },
+    "POST /api/ingest/pi-sync": {
+      "category": "sync",
+      "description": "Pi coding agent session data is synced into Kywoo. Indicates active coding agent usage.",
+      "context_fields": ["sessionId", "newTurns", "turnsSynced"]
+    },
+    "POST /api/agent-tasks/quick": {
+      "category": "delegation",
+      "description": "User delegates a quick task to an AI agent",
+      "context_fields": ["prompt", "agentKind"]
+    },
+    "POST /api/agent-tasks": {
+      "category": "delegation",
+      "description": "User creates a full agent task with workspace",
+      "context_fields": ["prompt", "agentKind", "workspaceId"]
+    },
+    "GET /api/agent-tasks/:id": {
+      "category": "monitoring",
+      "description": "User checks status of a running agent task",
+      "context_fields": ["id"]
+    },
+    "POST /api/documents/:id/annotations": {
+      "category": "interaction",
+      "description": "User creates an annotation (highlight, follow-up, comment) on a document",
+      "context_fields": ["selectedText", "kind", "commentText"]
+    },
+    "GET /api/files": {
+      "category": "browsing",
+      "description": "User browses the document list",
+      "context_fields": []
+    },
+    "GET /api/sessions": {
+      "category": "browsing",
+      "description": "User browses chat sessions",
+      "context_fields": []
+    },
+    "GET /api/spaces": {
+      "category": "browsing",
+      "description": "User browses knowledge spaces",
+      "context_fields": []
+    },
+    "POST /api/spaces": {
+      "category": "organization",
+      "description": "User creates a new knowledge space for organizing documents",
+      "context_fields": ["name"]
+    },
+    "POST /api/stigmergy/contracts": {
+      "category": "automation",
+      "description": "User or agent registers a new context contract (automated action rule)",
+      "context_fields": ["name", "triggerType", "actionPrompt"]
+    },
+    "POST /api/stigmergy/contracts/:id/run": {
+      "category": "automation",
+      "description": "User manually triggers a contract execution",
+      "context_fields": ["id"]
+    },
+    "POST /api/files/:filename/assets": {
+      "category": "creation",
+      "description": "User uploads an asset (image, file) to a document",
+      "context_fields": ["filename"]
+    },
+    "HEARTBEAT /system/heartbeat": {
+      "category": "system",
+      "description": "System idle heartbeat — no user activity for 5+ minutes",
+      "context_fields": ["idle_ms"]
+    }
+  },
+  "categories": {
+    "interaction": "User actively engaging with content (chat, annotate)",
+    "creation": "User creating new content",
+    "modification": "User editing existing content",
+    "deletion": "User removing content",
+    "access": "User reading/viewing content",
+    "browsing": "User navigating/exploring (low signal)",
+    "organization": "User organizing documents and spaces",
+    "sync": "External agent session data flowing in",
+    "delegation": "User delegating work to an agent",
+    "monitoring": "User checking on delegated work",
+    "automation": "Contract/automation management",
+    "system": "Internal system events"
+  }
+}
