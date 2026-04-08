@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+    }
+    .container {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(40px);
+      -webkit-backdrop-filter: blur(40px);
+      border-radius: 12px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+    .previews {
+      display: none;
+      padding: 8px 12px 4px;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .previews.visible { display: flex; }
+    .thumb {
+      position: relative;
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+    }
+    .thumb img {
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+    .thumb .remove {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(0,0,0,0.5);
+      color: white;
+      font-size: 10px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+    .thumb:hover .remove { display: flex; }
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+    }
+    .logo {
+      width: 24px;
+      height: 24px;
+      opacity: 0.5;
+      flex-shrink: 0;
+    }
+    textarea {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 16px;
+      color: #1c1917;
+      line-height: 1.5;
+      resize: none;
+      font-family: inherit;
+      max-height: 80px;
+      overflow-y: auto;
+    }
+    textarea::placeholder { color: #a8a29e; }
+    .hint {
+      font-size: 11px;
+      color: #a8a29e;
+      padding: 2px 12px 8px 46px;
+    }
+    kbd {
+      background: rgba(0,0,0,0.06);
+      border-radius: 3px;
+      padding: 1px 4px;
+      font-size: 10px;
+      font-family: inherit;
+    }
+    .expand-btn {
+      width: 28px;
+      height: 28px;
+      border: none;
+      background: rgba(0,0,0,0.06);
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #a8a29e;
+      transition: background 0.15s;
+    }
+    .expand-btn:hover { background: rgba(0,0,0,0.1); }
+    @media (prefers-color-scheme: dark) {
+      .container {
+        background: rgba(28, 25, 23, 0.92);
+        border-color: rgba(255, 255, 255, 0.08);
+      }
+      textarea { color: #e7e5e4; }
+      textarea::placeholder { color: #78716c; }
+      .hint { color: #78716c; }
+      kbd { background: rgba(255,255,255,0.08); }
+      .thumb img { border-color: rgba(255,255,255,0.1); }
+      .expand-btn { background: rgba(255,255,255,0.08); }
+      .expand-btn:hover { background: rgba(255,255,255,0.15); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="previews" id="previews"></div>
+    <div class="input-row">
+      <svg class="logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: #a8a29e;">
+        <circle cx="12" cy="12" r="9"/>
+      </svg>
+      <textarea
+        id="input"
+        rows="1"
+        placeholder="Ask Kywoo anything..."
+        autofocus
+        spellcheck="false"
+      ></textarea>
+      <button id="expand-btn" class="expand-btn" title="Open full app (⌘Enter)">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/>
+          <line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>
+        </svg>
+      </button>
+    </div>
+    <div class="hint">
+      <kbd>⌘Enter</kbd> ask &nbsp; <kbd>Esc</kbd> close &nbsp; <kbd>⌘V</kbd> paste image
+    </div>
+  </div>
+  <script>
+    const input = document.getElementById('input');
+    const previews = document.getElementById('previews');
+
+    // Auto-resize textarea and window
+    input.addEventListener('input', () => {
+      input.style.height = 'auto';
+      input.style.height = Math.min(input.scrollHeight, 80) + 'px';
+      window.kywooDesktop.quickInput.resize(
+        Math.max(72, input.closest('.container').getBoundingClientRect().height)
+      );
+    });
+
+    let images = []; // array of { id, dataUrl }
+    let nextId = 0;
+
+    function addImage(dataUrl) {
+      const id = nextId++;
+      images.push({ id, dataUrl });
+      renderPreviews();
+    }
+
+    function removeImage(id) {
+      images = images.filter(img => img.id !== id);
+      renderPreviews();
+    }
+
+    function clearAll() {
+      images = [];
+      renderPreviews();
+    }
+
+    function renderPreviews() {
+      previews.innerHTML = '';
+      if (images.length === 0) {
+        previews.classList.remove('visible');
+      } else {
+        previews.classList.add('visible');
+        for (const img of images) {
+          const thumb = document.createElement('div');
+          thumb.className = 'thumb';
+          thumb.innerHTML = `
+            <img src="${img.dataUrl}" alt="attachment" />
+            <button class="remove" title="Remove">×</button>
+          `;
+          thumb.querySelector('.remove').addEventListener('click', () => removeImage(img.id));
+          previews.appendChild(thumb);
+        }
+      }
+      // Resize window to fit content
+      requestAnimationFrame(() => {
+        const h = document.querySelector('.container').offsetHeight;
+        window.kywooDesktop.quickInput.resize(h + 4);
+      });
+    }
+
+    // Expand to full app (transfer current text + images)
+    function expandToApp() {
+      const text = input.value.trim();
+      const dataUrls = images.map(img => img.dataUrl);
+      window.kywooDesktop.quickInput.expand(text, dataUrls.length > 0 ? dataUrls : undefined);
+      input.value = '';
+      clearAll();
+    }
+
+    document.getElementById('expand-btn').addEventListener('click', expandToApp);
+
+    // Submit
+    input.addEventListener('keydown', (e) => {
+      // Skip during IME composition (e.g. Chinese input confirming with Enter)
+      if (e.isComposing) return;
+      // Cmd+Enter → submit
+      if (e.key === 'Enter' && (e.metaKey || e.ctrlKey) && (input.value.trim() || images.length > 0)) {
+        const dataUrls = images.map(img => img.dataUrl);
+        window.kywooDesktop.quickInput.submit(
+          input.value.trim() || 'Describe this image',
+          dataUrls.length > 0 ? dataUrls : undefined
+        );
+        input.value = '';
+        input.style.height = 'auto';
+        clearAll();
+      }
+      if (e.key === 'Escape') {
+        input.value = '';
+        input.style.height = 'auto';
+        clearAll();
+        window.kywooDesktop.quickInput.hide();
+      }
+    });
+
+    // Paste image from clipboard
+    document.addEventListener('paste', (e) => {
+      const items = e.clipboardData?.items;
+      if (!items) return;
+      for (const item of items) {
+        if (item.type.startsWith('image/')) {
+          e.preventDefault();
+          const file = item.getAsFile();
+          if (!file) continue;
+          const reader = new FileReader();
+          reader.onload = () => addImage(reader.result);
+          reader.readAsDataURL(file);
+        }
+      }
+    });
+
+    // Receive screenshot from main process
+    window.kywooDesktop.quickInput.onScreenshot((dataUrl) => {
+      addImage(dataUrl);
+      input.focus();
+    });
+
+    // Focus input and resize when window is shown
+    window.addEventListener('focus', () => {
+      input.focus();
+      input.select();
+      requestAnimationFrame(() => {
+        const h = document.querySelector('.container').offsetHeight;
+        window.kywooDesktop.quickInput.resize(h + 4);
+      });
+    });
+  </script>
+</body>
+</html>

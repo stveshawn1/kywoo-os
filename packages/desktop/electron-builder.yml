@@ -1,0 +1,51 @@
+appId: com.kywoo.desktop
+productName: Kywoo
+copyright: Copyright © 2026 Kywoo
+
+directories:
+  output: release
+  buildResources: resources
+
+files:
+  - dist/**/*
+  - resources/**/*
+
+extraResources:
+  # Static web app (Next.js export)
+  - from: ../web/out
+    to: web
+    filter:
+      - "**/*"
+  # Server bundle
+  - from: ../server/dist/server-bundle.mjs
+    to: server/server-bundle.mjs
+  - from: ../server/dist/server-bundle.mjs.map
+    to: server/server-bundle.mjs.map
+  # Tray icon
+  - from: resources/tray-icon.png
+    to: resources/tray-icon.png
+  # Claude Code sync hook script
+  - from: resources/kywoo-sync.sh
+    to: kywoo-sync.sh
+  # Context engine daemon (Swift binary)
+  - from: resources/bin/kywoo-context
+    to: bin/kywoo-context
+
+asar: true
+asarUnpack:
+  # Native modules must be outside asar
+  - "**/better-sqlite3/**"
+  - "**/*.node"
+
+mac:
+  icon: resources/icon.icns
+  category: public.app-category.productivity
+  target:
+    - target: dmg
+      arch:
+        - arm64
+        - x64
+
+dmg:
+  title: Kywoo
+  artifactName: Kywoo-${version}-${arch}.dmg
