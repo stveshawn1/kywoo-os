@@ -13,7 +13,7 @@
   },
   "dependencies": {
     "@kywoo/shared": "workspace:*",
-    "commander": "^13.1.0"
+    "commander": "^15.1.0"
   },
   "devDependencies": {
     "@types/node": "^20",
