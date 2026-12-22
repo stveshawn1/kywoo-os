@@ -17,8 +17,8 @@
     "dist:mac": "pnpm run build:desktop && pnpm --filter @kywoo/desktop exec electron-rebuild --only better-sqlite3 && pnpm --filter @kywoo/desktop dist:mac"
   },
   "devDependencies": {
-    "esbuild": "^0.27.4",
-    "typescript": "^5"
+    "esbuild": "^0.28.2",
+    "typescript": "^7"
   },
   "engines": {
     "node": ">=20.0.0",
