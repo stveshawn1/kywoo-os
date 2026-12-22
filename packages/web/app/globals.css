@@ -28,13 +28,13 @@
   --glass-shadow-lg: rgba(0, 0, 0, 0.08);
 
   /* Overlays */
-  --overlay-bg: rgba(255, 255, 255, 0.60);
-  --overlay-blur: 80px;
-  --popover-bg: rgba(255, 255, 255, 0.98);
+  --overlay-bg: rgba(255, 255, 255, 0.24);
+  --overlay-blur: 4px;
+  --popover-bg: rgba(255, 255, 255, 0.96);
   --popover-border: rgba(0, 0, 0, 0.08);
 
   /* Sidebar */
-  --sidebar-bg: rgba(255, 255, 255, 0.30);
+  --sidebar-bg: rgba(255, 255, 255, 0.68);
   --sidebar-border: rgba(255, 255, 255, 0.40);
   --sidebar-shadow: 4px 0 24px -12px rgba(0,0,0,0.1);
   --sidebar-footer-border: rgba(255, 255, 255, 0.30);
@@ -130,13 +130,13 @@
   --glass-shadow-lg: rgba(0, 0, 0, 0.50);
 
   /* Overlays — dark */
-  --overlay-bg: rgba(12, 10, 9, 0.80);
-  --overlay-blur: 80px;
-  --popover-bg: rgba(28, 25, 23, 0.90);
-  --popover-border: rgba(255, 255, 255, 0.10);
+  --overlay-bg: rgba(10, 12, 18, 0.34);
+  --overlay-blur: 4px;
+  --popover-bg: rgba(20, 22, 28, 0.92);
+  --popover-border: rgba(255, 255, 255, 0.12);
 
   /* Sidebar — dark */
-  --sidebar-bg: rgba(28, 25, 23, 0.40);
+  --sidebar-bg: rgba(16, 18, 24, 0.64);
   --sidebar-border: rgba(255, 255, 255, 0.05);
   --sidebar-shadow: 4px 0 24px -12px rgba(0,0,0,0.5);
   --sidebar-footer-border: rgba(255, 255, 255, 0.05);

@@ -34,3 +34,4 @@ Concise guide for AI coding agents installing, testing, or extending Kywoo.
 - Never use `require()` inside ESM modules under `packages/server/` (breaks `node dist/index.js`).
 - Keep macOS-only code inside `packages/desktop/`.
 - Run `pnpm typecheck && pnpm test` before finishing any change.
+- Never push feature work directly to `main`; branch from `main` using `dev-<topic>` (or `feat/<topic>` / `fix/<topic>`) and open a PR into `main`.

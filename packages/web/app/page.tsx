@@ -29,20 +29,75 @@ export default function Home() {
   const { debugEvents, clearDebugEvents, discoverAgents } = useAgentStore();
   React.useEffect(() => { discoverAgents(); }, [discoverAgents]);
 
-  // ─── Theme ─────────────────────────────────────────────
+  // ─── Theme & Custom Wallpaper ──────────────────────────
+  const WALLPAPER_PRESETS = React.useMemo(
+    () => [
+      { id: "alpine-twilight", label: "Alpine Twilight", src: "/wallpapers/alpine-twilight.jpg" },
+      { id: "nordic-fjord", label: "Nordic Fjord", src: "/wallpapers/nordic-fjord.jpg" },
+      { id: "morning-ridge", label: "Morning Ridge", src: "/wallpapers/morning-ridge.jpg" },
+    ],
+    []
+  );
+  const DEFAULT_BG_BY_THEME: Record<"light" | "dark", string> = {
+    light: "/wallpapers/morning-ridge.jpg",
+    dark: "/wallpapers/alpine-twilight.jpg",
+  };
+
   const [theme, setTheme] = React.useState<"light" | "dark">("dark");
+  const [customWallpaper, setCustomWallpaper] = React.useState<string | null>(null);
+  const [showWallpaperMenu, setShowWallpaperMenu] = React.useState(false);
+
+  React.useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const qTheme = params.get("theme");
+      if (qTheme === "light" || qTheme === "dark") setTheme(qTheme);
+      const qWp = params.get("wallpaper");
+      if (qWp) {
+        const preset = WALLPAPER_PRESETS.find((w) => w.id === qWp);
+        if (preset) {
+          setCustomWallpaper(preset.src);
+          return;
+        }
+      }
+      const saved = window.localStorage.getItem("kywoo.wallpaper");
+      if (saved) setCustomWallpaper(saved);
+    } catch {
+      // ignore storage errors
+    }
+  }, [WALLPAPER_PRESETS]);
+
   React.useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
   }, [theme]);
+
   const toggleTheme = () =>
     setTheme((t) => (t === "light" ? "dark" : "light"));
 
-  const BG_IMAGES = {
-    light:
-      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=2000&auto=format&fit=crop",
-    dark:
-      "https://images.unsplash.com/photo-1534067783941-51c9c23ecefd?q=80&w=2000&auto=format&fit=crop",
+  const selectWallpaper = (src: string | null) => {
+    setCustomWallpaper(src);
+    try {
+      if (src) window.localStorage.setItem("kywoo.wallpaper", src);
+      else window.localStorage.removeItem("kywoo.wallpaper");
+    } catch {
+      // ignore storage errors
+    }
   };
+
+  const handleWallpaperUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === "string") {
+        selectWallpaper(reader.result);
+        setShowWallpaperMenu(false);
+      }
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const activeBackground = customWallpaper || DEFAULT_BG_BY_THEME[theme];
 
   // ─── Onboarding state ──────────────────────────────────
   type OnboardingStep = "loading" | "soul" | "profile" | "done";
@@ -130,9 +185,9 @@ export default function Home() {
       {/* Background image */}
       <div className="fixed inset-0 z-0">
         <img
-          src={BG_IMAGES[theme]}
+          src={activeBackground}
           alt=""
-          className="w-full h-full object-cover scale-[1.02]"
+          className="w-full h-full object-cover scale-[1.02] transition-opacity duration-500"
           style={{ filter: "var(--bg-image-filter)" }}
         />
       </div>
@@ -181,7 +236,63 @@ export default function Home() {
                 theme === "light" ? { filter: "invert(0.85)" } : undefined
               }
             />
-            <div className="ml-auto flex items-center gap-1">
+            <div className="ml-auto flex items-center gap-1 relative">
+              <button
+                onClick={() => setShowWallpaperMenu((v) => !v)}
+                className="p-2 rounded-full transition-colors"
+                style={{ color: "var(--text-muted)" }}
+                title="Custom wallpaper"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                  <circle cx="8.5" cy="8.5" r="1.5" />
+                  <polyline points="21 15 16 10 5 21" />
+                </svg>
+              </button>
+              {showWallpaperMenu && (
+                <div
+                  className="absolute right-0 top-10 z-50 w-56 rounded-2xl p-3 space-y-2 shadow-2xl"
+                  style={{
+                    background: "var(--popover-bg)",
+                    border: "1px solid var(--popover-border)",
+                    backdropFilter: "blur(24px)",
+                  }}
+                >
+                  <div className="text-[11px] font-semibold uppercase tracking-wider px-1" style={{ color: "var(--text-muted)" }}>
+                    Background
+                  </div>
+                  <div className="grid grid-cols-3 gap-1.5">
+                    {WALLPAPER_PRESETS.map((wp) => (
+                      <button
+                        key={wp.id}
+                        onClick={() => { selectWallpaper(wp.src); setShowWallpaperMenu(false); }}
+                        className="group relative h-11 rounded-lg overflow-hidden border transition-all"
+                        style={{
+                          borderColor: activeBackground === wp.src ? "var(--amber-500)" : "var(--glass-border)",
+                        }}
+                        title={wp.label}
+                      >
+                        <img src={wp.src} alt={wp.label} className="w-full h-full object-cover" />
+                      </button>
+                    ))}
+                  </div>
+                  <div className="flex items-center justify-between pt-1 border-t" style={{ borderColor: "var(--glass-border)" }}>
+                    <label className="text-[11.5px] cursor-pointer hover:underline" style={{ color: "var(--text-primary)" }}>
+                      Upload image…
+                      <input type="file" accept="image/*" className="hidden" onChange={handleWallpaperUpload} />
+                    </label>
+                    {customWallpaper && (
+                      <button
+                        onClick={() => { selectWallpaper(null); setShowWallpaperMenu(false); }}
+                        className="text-[11px]"
+                        style={{ color: "var(--text-muted)" }}
+                      >
+                        Reset
+                      </button>
+                    )}
+                  </div>
+                </div>
+              )}
               <button
                 onClick={toggleTheme}
                 className="p-2 rounded-full transition-colors"
