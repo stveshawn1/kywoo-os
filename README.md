@@ -13,10 +13,10 @@
   </p>
 
   <p>
+    <a href="#let-your-ai-agent-install-it">Agent Setup</a> ·
     <a href="#product-tour">Screenshots</a> ·
     <a href="#architecture">Architecture</a> ·
     <a href="#quick-start">Quick Start</a> ·
-    <a href="#let-your-ai-agent-install-it">Agent Setup</a> ·
     <a href="AGENTS.md">AGENTS.md</a> ·
     <a href="README_ZH.md">简体中文</a>
   </p>
@@ -26,11 +26,23 @@ Coding agents lose track of what you decided yesterday. Your notes sit in one ap
 
 Kywoo keeps that context in one local SQLite database on your machine. It ingests coding-agent sessions and quick thoughts, distills long-term memory and recurring patterns into short insight cards, and serves your history back to Claude Code, Codex, or Cursor over a local stdio MCP server. No cloud account or remote backend is required.
 
+## Let your AI agent install it
+
+This repository includes [`AGENTS.md`](AGENTS.md), [`CLAUDE.md`](CLAUDE.md), [`llms.txt`](llms.txt), and a drop-in Agent Skill at [`skills/kywoo/SKILL.md`](skills/kywoo/SKILL.md). Paste this directly into Claude Code, Codex, Antigravity, or Cursor:
+
+```text
+Read AGENTS.md and skills/kywoo/SKILL.md in https://github.com/stveshawn1/kywoo-os.
+Clone the repo, install dependencies with pnpm, run typecheck and tests,
+start the local web + server stack, and register the bundled MCP server (packages/server/dist/mcp.mjs) in my workspace.
+```
+
+You can also copy `skills/kywoo/` into your `.agents/skills/` or `~/.claude/skills/` directory.
+
 ## Product tour
 
 ### Proactive insight card feed
 
-Kywoo watches recent captures and surfaces four card types (`pattern`, `risk`, `nudge`, `win`) that you can like, save, dismiss, or expand into an interactive follow-up chat.
+Kywoo watches recent captures and surfaces four card types (`pattern`, `risk`, `nudge`, `win`) that you can like, save, dismiss, or expand into an interactive follow-up chat. Built-in local landscape wallpapers and a custom background uploader live in the sidebar header.
 
 ![Kywoo Insight Card Feed](docs/assets/screenshot-insight-feed.png)
 
@@ -40,7 +52,7 @@ Filter captured session summaries and manual thoughts across coding agents (`Cla
 
 ![Kywoo Context Browser](docs/assets/screenshot-context-browser.png)
 
-### Persona and structured memory
+### Persona and structured memory (light mode)
 
 Edit Kywoo's voice (`SOUL`), your own profile (`USER PROFILE`), and the tagged memories Kywoo extracts from your work (`pattern`, `preference`, `decision`, `blind_spot`).
 
@@ -60,19 +72,9 @@ Edit Kywoo's voice (`SOUL`), your own profile (`USER PROFILE`), and the tagged m
 | :--- | :--- | :--- |
 | [`packages/shared`](packages/shared) | Shared TypeScript types and ID utilities | TypeScript, `nanoid` |
 | [`packages/server`](packages/server) | Local API (`:3001`), SQLite + FTS5 store, capture/summarizer, persona/insight loop, stdio MCP (`dist/mcp.mjs`) | Express 4, `better-sqlite3`, Claude Agent SDK, MCP SDK |
-| [`packages/web`](packages/web) | Insight Card Feed, Context Browser, Persona Studio, Observability panel | Next.js 16, React 19, Tailwind CSS 4, Zustand |
+| [`packages/web`](packages/web) | Insight Card Feed, Context Browser, Persona Studio, custom wallpapers, Observability panel | Next.js 16, React 19, Tailwind CSS 4, Zustand |
 | [`packages/desktop`](packages/desktop) | Optional macOS desktop app with embedded server, tray quick-capture, and Swift context daemon | Electron 33, `electron-vite`, Swift |
 | [`packages/cli`](packages/cli) | Command-line client (`kywoo`) for config, docs, push, status, and ingestion | Commander 13, TypeScript |
-
-## Let your AI agent install it
-
-This repository ships with [`AGENTS.md`](AGENTS.md), [`CLAUDE.md`](CLAUDE.md), and [`llms.txt`](llms.txt). Paste this into Claude Code, Codex, Antigravity, or Cursor:
-
-```text
-Read AGENTS.md in https://github.com/stveshawn1/kywoo-os.
-Clone the repo, install dependencies with pnpm, run typecheck and tests,
-start the local web + server dev stack, and wire the bundled MCP server into my workspace.
-```
 
 ## Quick start
 
@@ -104,7 +106,8 @@ Build the standalone stdio MCP bundle and add [`.mcp.json.example`](.mcp.json.ex
 
 ```bash
 pnpm build:bundle
-# Bundle output: ./packages/server/dist/mcp.mjs
+# Exposes 7 MCP tools: kywoo_search, kywoo_recent, kywoo_document,
+# kywoo_state, kywoo_events, kywoo_list_contracts, kywoo_create_contract
 ```
 
 ### Optional macOS desktop app
@@ -123,7 +126,7 @@ pnpm dist:mac      # Package arm64 + x64 macOS DMGs
 
 ## Documentation
 
-- [`AGENTS.md`](AGENTS.md)
+- [`AGENTS.md`](AGENTS.md) and [`skills/kywoo/SKILL.md`](skills/kywoo/SKILL.md)
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
 - [`CHANGELOG.md`](CHANGELOG.md)
 - [`CONTRIBUTING.md`](CONTRIBUTING.md)

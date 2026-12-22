@@ -4,6 +4,7 @@
 
 ## Key files
 - [AGENTS.md](AGENTS.md): Commands, monorepo package map, auth modes, and safety rules for AI agents.
+- [skills/kywoo/SKILL.md](skills/kywoo/SKILL.md): Drop-in Agent Skill for installing, verifying, and wiring Kywoo MCP.
 - [README.md](README.md): Product tour with screenshots, architecture diagram, and quick start.
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): Data flow and cross-platform storage layout.
 - [.env.example](.env.example): Runtime configuration reference.
