@@ -16,7 +16,7 @@
     "dev": "tsc --watch"
   },
   "dependencies": {
-    "nanoid": "^5.1.6"
+    "nanoid": "^6.0.2"
   },
   "devDependencies": {
     "typescript": "^5"
