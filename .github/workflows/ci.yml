@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build shared types
+        run: pnpm --filter @kywoo/shared build
+
+      - name: Typecheck all workspace packages
+        run: pnpm typecheck
+
+      - name: Run server unit tests
+        run: pnpm test
+
+      - name: Build server bundle, CLI, and web app
+        run: |
+          pnpm --filter @kywoo/server build:bundle
+          pnpm --filter @kywoo/cli build
+          pnpm --filter @kywoo/web build

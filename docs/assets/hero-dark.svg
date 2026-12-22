@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280">
+  <defs>
+    <pattern id="dots-dark" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#94a3b8" fill-opacity="0.14"/>
+    </pattern>
+    <radialGradient id="glow1" cx="22%" cy="30%" r="55%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#090d16" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="82%" cy="70%" r="50%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#090d16" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="280" rx="18" fill="#090d16"/>
+  <rect width="1200" height="280" rx="18" fill="url(#dots-dark)"/>
+  <rect width="1200" height="280" rx="18" fill="url(#glow1)"/>
+  <rect width="1200" height="280" rx="18" fill="url(#glow2)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="278.5" rx="17.5" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Geometric Emblem -->
+  <g transform="translate(88, 86)">
+    <rect width="84" height="84" rx="20" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+    <path d="M26 24 L26 60 M26 42 L54 24 M37 35 L58 60" stroke="url(#accent)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <circle cx="58" cy="24" r="4.5" fill="#10b981"/>
+  </g>
+
+  <!-- Title & Tagline -->
+  <text x="198" y="122" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="48" font-weight="700" fill="#f8fafc" letter-spacing="-1.2">Kywoo</text>
+  <text x="366" y="120" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="22" font-weight="500" fill="#64748b">开物</text>
+
+  <text x="198" y="160" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="19" fill="#cbd5e1">Local-first personal Context OS and proactive insight feed for AI-native builders.</text>
+
+  <!-- Capability Pills -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Inter', monospace" font-size="12.5" font-weight="500">
+    <rect x="198" y="186" width="144" height="30" rx="8" fill="#064e3b" fill-opacity="0.45" stroke="#10b981" stroke-opacity="0.4"/>
+    <text x="270" y="205" text-anchor="middle" fill="#6ee7b7">Context Capture</text>
+
+    <rect x="354" y="186" width="150" height="30" rx="8" fill="#1e3a8a" fill-opacity="0.45" stroke="#3b82f6" stroke-opacity="0.45"/>
+    <text x="429" y="205" text-anchor="middle" fill="#93c5fd">Insight Card Feed</text>
+
+    <rect x="516" y="186" width="150" height="30" rx="8" fill="#3b0764" fill-opacity="0.5" stroke="#8b5cf6" stroke-opacity="0.45"/>
+    <text x="591" y="205" text-anchor="middle" fill="#d8b4fe">Persona + Memory</text>
+
+    <rect x="678" y="186" width="142" height="30" rx="8" fill="#78350f" fill-opacity="0.45" stroke="#f59e0b" stroke-opacity="0.45"/>
+    <text x="749" y="205" text-anchor="middle" fill="#fcd34d">SQLite FTS5 MCP</text>
+
+    <rect x="832" y="186" width="148" height="30" rx="8" fill="#1e293b" stroke="#475569" stroke-opacity="0.6"/>
+    <text x="906" y="205" text-anchor="middle" fill="#cbd5e1">Web · macOS · CLI</text>
+  </g>
+</svg>

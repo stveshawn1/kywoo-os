@@ -1,0 +1,10 @@
+# Kywoo (开物)
+
+> Local-first personal Context OS and proactive insight feed for AI-native builders. Captures coding-agent sessions into SQLite + FTS5, distills persona/memory and insight cards, and exposes context via stdio MCP and CLI.
+
+## Key files
+- [AGENTS.md](AGENTS.md): Commands, monorepo package map, auth modes, and safety rules for AI agents.
+- [README.md](README.md): Product tour with screenshots, architecture diagram, and quick start.
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): Data flow and cross-platform storage layout.
+- [.env.example](.env.example): Runtime configuration reference.
+- [.mcp.json.example](.mcp.json.example): Stdio MCP configuration for Claude Code, Codex, and Cursor.

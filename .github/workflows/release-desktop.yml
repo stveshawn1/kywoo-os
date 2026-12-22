@@ -1,0 +1,90 @@
+name: Release Desktop (macOS)
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version tag (e.g. v0.2.0). Leave empty to use package.json version.'
+        required: false
+
+jobs:
+  build-mac:
+    runs-on: macos-14
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build @kywoo/shared
+        run: pnpm --filter @kywoo/shared build
+
+      - name: Build server bundle
+        run: pnpm --filter @kywoo/server build:bundle
+
+      - name: Build web static export
+        run: pnpm --filter @kywoo/web build
+
+      - name: Build macOS Swift context daemon
+        run: pnpm --filter @kywoo/desktop build:context
+
+      - name: Build Electron app
+        run: pnpm --filter @kywoo/desktop build
+
+      - name: Rebuild better-sqlite3 for Electron
+        working-directory: packages/desktop
+        run: npx @electron/rebuild --only better-sqlite3
+
+      - name: Package macOS DMG (arm64 + x64)
+        working-directory: packages/desktop
+        run: npx electron-builder --mac --arm64 --x64
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+
+      - name: Determine release tag
+        id: version
+        run: |
+          if [ -n "${{ github.event.inputs.version }}" ]; then
+            echo "tag=${{ github.event.inputs.version }}" >> "$GITHUB_OUTPUT"
+          elif [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            echo "tag=${GITHUB_REF#refs/tags/}" >> "$GITHUB_OUTPUT"
+          else
+            VERSION=$(node -p "require('./package.json').version")
+            echo "tag=v${VERSION}-dev.$(date +%Y%m%d%H%M%S)" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Upload DMG artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kywoo-macOS-DMG
+          path: packages/desktop/release/*.dmg
+
+      - name: Create Draft GitHub Release
+        if: startsWith(github.ref, 'refs/tags/') || github.event.inputs.version != ''
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.version.outputs.tag }}
+          name: Kywoo ${{ steps.version.outputs.tag }}
+          draft: true
+          files: packages/desktop/release/*.dmg
+          body: |
+            ## Kywoo ${{ steps.version.outputs.tag }}
+
+            ### Installation (macOS)
+            1. Download `Kywoo-*-arm64.dmg` (Apple Silicon) or `Kywoo-*-x64.dmg` (Intel).
+            2. Open the DMG and drag **Kywoo** to `/Applications`.
+            3. First launch: right-click -> **Open** (unsigned preview build).

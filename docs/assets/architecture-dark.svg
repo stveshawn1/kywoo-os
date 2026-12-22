@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 520" width="1160" height="520">
+  <defs>
+    <pattern id="arch-dots-dark" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#94a3b8" fill-opacity="0.12"/>
+    </pattern>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-amber-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrow-emerald-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#10b981"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1160" height="520" rx="16" fill="#090d16"/>
+  <rect width="1160" height="520" rx="16" fill="url(#arch-dots-dark)"/>
+  <rect x="0.75" y="0.75" width="1158.5" height="518.5" rx="15.5" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="42" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="14" font-weight="600" fill="#94a3b8" letter-spacing="1.2">KYWOO SYSTEM ARCHITECTURE · LOCAL-FIRST CONTEXT LOOP</text>
+  <text x="1124" y="42" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12" fill="#475569">Capture → Distill → Surface → Handoff</text>
+
+  <!-- Column 1: Capture (Emerald) -->
+  <rect x="32" y="66" width="236" height="378" rx="12" fill="#0f172a" fill-opacity="0.78" stroke="#10b981" stroke-opacity="0.35" stroke-width="1.2"/>
+  <rect x="48" y="82" width="128" height="22" rx="6" fill="#064e3b" fill-opacity="0.65"/>
+  <text x="112" y="97" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#6ee7b7" letter-spacing="0.8">1. CAPTURE</text>
+
+  <g transform="translate(48, 120)">
+    <rect width="204" height="84" rx="10" fill="#111827" stroke="#1e293b" stroke-width="1.2"/>
+    <text x="14" y="26" font-family="-apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#f1f5f9">Agent Session Sync</text>
+    <text x="14" y="46" font-family="-apple-system, sans-serif" font-size="11.5" fill="#94a3b8">Claude Code / Pi JSONL</text>
+    <text x="14" y="64" font-family="ui-monospace, monospace" font-size="10.5" fill="#34d399">context-sync.ts · jsonl-reader</text>
+  </g>
+
+  <g transform="translate(48, 220)">
+    <rect width="204" height="84" rx="10" fill="#111827" stroke="#1e293b" stroke-width="1.2"/>
+    <text x="14" y="26" font-family="-apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#f1f5f9">Quick Capture &amp; CLI</text>
+    <text x="14" y="46" font-family="-apple-system, sans-serif" font-size="11.5" fill="#94a3b8">Notes, links, manual thoughts</text>
+    <text x="14" y="64" font-family="ui-monospace, monospace" font-size="10.5" fill="#34d399">@kywoo/cli · push / ingest</text>
+  </g>
+
+  <g transform="translate(48, 320)">
+    <rect width="204" height="96" rx="10" fill="#111827" stroke="#1e293b" stroke-dasharray="4 3" stroke-width="1.2"/>
+    <text x="14" y="26" font-family="-apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#f1f5f9">macOS Context Daemon</text>
+    <text x="14" y="46" font-family="-apple-system, sans-serif" font-size="11.5" fill="#94a3b8">Optional Swift helper for</text>
+    <text x="14" y="62" font-family="-apple-system, sans-serif" font-size="11.5" fill="#94a3b8">active app &amp; screen capture</text>
+    <text x="14" y="80" font-family="ui-monospace, monospace" font-size="10.5" fill="#64748b">tools/kywoo-context/*.swift</text>
+  </g>
+
+  <!-- Column 2: Local Core Engine (Blue/Indigo) -->
+  <rect x="314" y="66" width="260" height="378" rx="12" fill="#0f172a" fill-opacity="0.78" stroke="#3b82f6" stroke-opacity="0.4" stroke-width="1.2"/>
+  <rect x="330" y="82" width="166" height="22" rx="6" fill="#1e3a8a" fill-opacity="0.65"/>
+  <text x="413" y="97" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#93c5fd" letter-spacing="0.8">2. DISTILL ENGINE</text>
+
+  <g transform="translate(330, 120)">
+    <rect width="228" height="84" rx="10" fill="#111827" stroke="#1e293b" stroke-width="1.2"/>
+    <text x="14" y="26" font-family="-apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#f1f5f9">Local API Server (:3001)</text>
+    <text x="14" y="46" font-family="-apple-system, sans-serif" font-size="11.5" fill="#94a3b8">Express 4 · localhost CORS</text>
+    <text x="14" y="64" font-family="ui-monospace, monospace" font-size="10.5" fill="#60a5fa">@kywoo/server · paths.ts</text>
+  </g>
+
+  <g transform="translate(330, 220)">
+    <rect width="228" height="94" rx="10" fill="#111827" stroke="#1e293b" stroke-width="1.2"/>
+    <text x="14" y="26" font-family="-apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#f1f5f9">Insight &amp; Heartbeat Loop</text>
+    <text x="14" y="46" font-family="-apple-system, sans-serif" font-size="11.5" fill="#94a3b8">Distills captures into cards:</text>
+    <text x="14" y="64" font-family="ui-monospace, monospace" font-size="10.5" fill="#818cf8">nudge · pattern · risk · win</text>
+    <text x="14" y="80" font-family="ui-monospace, monospace" font-size="10.5" fill="#64748b">insight/engine.ts · dejavu/</text>
+  </g>
+
+  <g transform="translate(330, 330)">
+    <rect width="228" height="86" rx="10" fill="#111827" stroke="#1e293b" stroke-width="1.2"/>
+    <text x="14" y="26" font-family="-apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#f1f5f9">Isolated Claude SDK</text>
+    <text x="14" y="46" font-family="-apple-system, sans-serif" font-size="11.5" fill="#94a3b8">API key or CLI OAuth mode</text>
+    <text x="14" y="64" font-family="ui-monospace, monospace" font-size="10.5" fill="#60a5fa">--no-session-persistence</text>
+  </g>
+
+  <!-- Column 3: Local State & Memory (Violet) -->
+  <rect x="620" y="66" width="232" height="378" rx="12" fill="#0f172a" fill-opacity="0.78" stroke="#8b5cf6" stroke-opacity="0.4" stroke-width="1.2"/>
+  <rect x="636" y="82" width="150" height="22" rx="6" fill="#3b0764" fill-opacity="0.75"/>
+  <text x="711" y="97" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#d8b4fe" letter-spacing="0.8">3. LOCAL MEMORY</text>
+
+  <g transform="translate(636, 120)">
+    <rect width="200" height="114" rx="10" fill="#111827" stroke="#4c1d95" stroke-opacity="0.7" stroke-width="1.2"/>
+    <text x="14" y="26" font-family="-apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#f1f5f9">SQLite + FTS5</text>
+    <text x="14" y="48" font-family="ui-monospace, monospace" font-size="10.5" fill="#c4b5fd">• context_captures</text>
+    <text x="14" y="66" font-family="ui-monospace, monospace" font-size="10.5" fill="#c4b5fd">• insight_cards</text>
+    <text x="14" y="84" font-family="ui-monospace, monospace" font-size="10.5" fill="#c4b5fd">• kywoo_memory</text>
+    <text x="14" y="102" font-family="ui-monospace, monospace" font-size="10.5" fill="#c4b5fd">• documents_fts</text>
+  </g>
+
+  <g transform="translate(636, 250)">
+    <rect width="200" height="84" rx="10" fill="#111827" stroke="#1e293b" stroke-width="1.2"/>
+    <text x="14" y="26" font-family="-apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#f1f5f9">Persona Documents</text>
+    <text x="14" y="46" font-family="-apple-system, sans-serif" font-size="11.5" fill="#94a3b8">Editable identity layers</text>
+    <text x="14" y="64" font-family="ui-monospace, monospace" font-size="10.5" fill="#c4b5fd">soul · user_profile · system</text>
+  </g>
+
+  <g transform="translate(636, 350)">
+    <rect width="200" height="66" rx="10" fill="#111827" stroke="#1e293b" stroke-width="1.2"/>
+    <text x="14" y="25" font-family="-apple-system, sans-serif" font-size="13" font-weight="600" fill="#f1f5f9">Markdown Shadow Files</text>
+    <text x="14" y="46" font-family="-apple-system, sans-serif" font-size="11" fill="#94a3b8">Plain-text readable archive</text>
+  </g>
+
+  <!-- Column 4: Surfaces & Agent Handoff (Amber) -->
+  <rect x="898" y="66" width="230" height="378" rx="12" fill="#0f172a" fill-opacity="0.78" stroke="#f59e0b" stroke-opacity="0.4" stroke-width="1.2"/>
+  <rect x="914" y="82" width="168" height="22" rx="6" fill="#78350f" fill-opacity="0.65"/>
+  <text x="998" y="97" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#fcd34d" letter-spacing="0.8">4. SURFACES &amp; MCP</text>
+
+  <g transform="translate(914, 120)">
+    <rect width="198" height="88" rx="10" fill="#111827" stroke="#1e293b" stroke-width="1.2"/>
+    <text x="14" y="26" font-family="-apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#f1f5f9">Web UI (:3000)</text>
+    <text x="14" y="46" font-family="-apple-system, sans-serif" font-size="11.5" fill="#94a3b8">Card Feed · Context Browser</text>
+    <text x="14" y="64" font-family="ui-monospace, monospace" font-size="10.5" fill="#fbbf24">@kywoo/web · Next.js 16</text>
+  </g>
+
+  <g transform="translate(914, 224)">
+    <rect width="198" height="84" rx="10" fill="#111827" stroke="#1e293b" stroke-width="1.2"/>
+    <text x="14" y="26" font-family="-apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#f1f5f9">macOS Desktop App</text>
+    <text x="14" y="46" font-family="-apple-system, sans-serif" font-size="11.5" fill="#94a3b8">Embedded server + tray</text>
+    <text x="14" y="64" font-family="ui-monospace, monospace" font-size="10.5" fill="#fbbf24">@kywoo/desktop · Electron</text>
+  </g>
+
+  <g transform="translate(914, 324)">
+    <rect width="198" height="92" rx="10" fill="#111827" stroke="#b45309" stroke-opacity="0.7" stroke-width="1.2"/>
+    <text x="14" y="26" font-family="-apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#f1f5f9">Stdio MCP Server</text>
+    <text x="14" y="46" font-family="-apple-system, sans-serif" font-size="11.5" fill="#94a3b8">Claude Code · Codex · Cursor</text>
+    <text x="14" y="64" font-family="ui-monospace, monospace" font-size="10.5" fill="#fbbf24">dist/mcp.mjs (read-only)</text>
+    <text x="14" y="80" font-family="-apple-system, sans-serif" font-size="10.5" fill="#64748b">Zero-briefing context handoff</text>
+  </g>
+
+  <!-- Connecting Arrows -->
+  <line x1="268" y1="162" x2="310" y2="162" stroke="#10b981" stroke-width="1.8" marker-end="url(#arrow-emerald-dark)"/>
+  <line x1="268" y1="262" x2="310" y2="262" stroke="#10b981" stroke-width="1.8" marker-end="url(#arrow-emerald-dark)"/>
+  <line x1="574" y1="178" x2="616" y2="178" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow-dark)"/>
+  <line x1="574" y1="286" x2="616" y2="286" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow-dark)"/>
+  <line x1="852" y1="164" x2="894" y2="164" stroke="#f59e0b" stroke-width="1.8" marker-end="url(#arrow-amber-dark)"/>
+  <line x1="852" y1="368" x2="894" y2="368" stroke="#f59e0b" stroke-width="1.8" marker-end="url(#arrow-amber-dark)"/>
+
+  <!-- Footer bar -->
+  <rect x="32" y="462" width="1096" height="36" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+  <text x="580" y="484" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5" fill="#94a3b8">100% Local SQLite Storage  ·  Localhost-Only CORS  ·  Canonical Image Path Guard  ·  Zero Cloud Account Required</text>
+</svg>
