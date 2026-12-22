@@ -15,7 +15,7 @@
     "dist:mac": "electron-vite build && electron-builder --mac"
   },
   "dependencies": {
-    "better-sqlite3": "^11.10.0",
+    "better-sqlite3": "^13.2.0",
     "electron-store": "^10.0.0"
   },
   "devDependencies": {
